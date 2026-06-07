@@ -1,0 +1,15 @@
+version: "3.9"
+
+services:
+  spark-job:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openfoodfacts-clustering
+    # Keep resource usage modest for a laptop.
+    mem_limit: 3g
+    cpus: "2.0"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    command: ["python", "main.py"]
